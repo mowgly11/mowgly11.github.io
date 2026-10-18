@@ -115,6 +115,9 @@ function executeCommand(userCmd) {
         terminalOutput.querySelector(".terminal-text").innerHTML = commandResponse;
     } else terminalOutput.querySelector(".terminal-text").innerHTML = `${userCmd}: command not found`;
 
+    let age = new Date().getFullYear() - new Date('2005-06-03').getFullYear();
+
+    terminalOutput.querySelector(".terminal-text").innerHTML = terminalOutput.querySelector(".terminal-text").innerHTML.replace('{{age}}', age);
     terminalBody.append(terminalOutput);
 }
 
